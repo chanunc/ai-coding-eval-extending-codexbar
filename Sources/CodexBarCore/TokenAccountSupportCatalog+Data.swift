@@ -72,5 +72,12 @@ extension TokenAccountSupportCatalog {
             injection: .cookieHeader,
             requiresManualCookieSource: true,
             cookieName: nil),
+        .xiaomi: TokenAccountSupport(
+            title: "Session tokens",
+            subtitle: "Store multiple Xiaomi MiMo Cookie headers.",
+            placeholder: "Cookie: …",
+            injection: .cookieHeader,
+            requiresManualCookieSource: true,
+            cookieName: nil),
     ]
 }
