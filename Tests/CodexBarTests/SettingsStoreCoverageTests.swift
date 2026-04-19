@@ -194,6 +194,7 @@ struct SettingsStoreCoverageTests {
         settings.ensureFactoryCookieLoaded()
         settings.ensureMiniMaxCookieLoaded()
         settings.ensureMiniMaxAPITokenLoaded()
+        settings.ensureXiaomiCookieLoaded()
         settings.ensureKimiAuthTokenLoaded()
         settings.ensureKimiK2APITokenLoaded()
         settings.ensureAugmentCookieLoaded()
@@ -216,11 +217,13 @@ struct SettingsStoreCoverageTests {
 
         settings.codexCookieSource = .auto
         settings.claudeCookieSource = .auto
+        settings.xiaomiCookieSource = .auto
         settings.kimiCookieSource = .off
         settings.debugDisableKeychainAccess = true
 
         #expect(settings.codexCookieSource == .manual)
         #expect(settings.claudeCookieSource == .manual)
+        #expect(settings.xiaomiCookieSource == .manual)
         #expect(settings.kimiCookieSource == .off)
     }
 

@@ -60,6 +60,8 @@ extension UsageStore {
             return PerplexityAPIError.missingToken.errorDescription
         case .minimax:
             return MiniMaxAPISettingsError.missingToken.errorDescription
+        case .xiaomi:
+            return XiaomiSettingsError.missingCookie.errorDescription
         case .kimi:
             return KimiAPIError.missingToken.errorDescription
         default:

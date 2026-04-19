@@ -9,6 +9,7 @@ public enum UsageProvider: String, CaseIterable, Sendable, Codable {
     case opencode
     case opencodego
     case alibaba
+    case xiaomi
     case factory
     case gemini
     case antigravity
@@ -38,6 +39,7 @@ public enum IconStyle: Sendable, CaseIterable {
     case claude
     case zai
     case minimax
+    case xiaomi
     case gemini
     case antigravity
     case cursor

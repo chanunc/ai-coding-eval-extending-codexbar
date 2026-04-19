@@ -18,6 +18,7 @@ struct ProviderIconResourcesTests {
             "opencode",
             "opencodego",
             "alibaba",
+            "xiaomi",
             "gemini",
             "antigravity",
             "factory",

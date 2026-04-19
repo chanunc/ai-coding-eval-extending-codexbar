@@ -10,6 +10,7 @@ public struct ProviderSettingsSnapshot: Sendable {
         opencode: OpenCodeProviderSettings? = nil,
         opencodego: OpenCodeProviderSettings? = nil,
         alibaba: AlibabaCodingPlanProviderSettings? = nil,
+        xiaomi: XiaomiProviderSettings? = nil,
         factory: FactoryProviderSettings? = nil,
         minimax: MiniMaxProviderSettings? = nil,
         zai: ZaiProviderSettings? = nil,
@@ -32,6 +33,7 @@ public struct ProviderSettingsSnapshot: Sendable {
             opencode: opencode,
             opencodego: opencodego,
             alibaba: alibaba,
+            xiaomi: xiaomi,
             factory: factory,
             minimax: minimax,
             zai: zai,
@@ -125,6 +127,16 @@ public struct ProviderSettingsSnapshot: Sendable {
             self.cookieSource = cookieSource
             self.manualCookieHeader = manualCookieHeader
             self.apiRegion = apiRegion
+        }
+    }
+
+    public struct XiaomiProviderSettings: Sendable {
+        public let cookieSource: ProviderCookieSource
+        public let manualCookieHeader: String?
+
+        public init(cookieSource: ProviderCookieSource = .auto, manualCookieHeader: String? = nil) {
+            self.cookieSource = cookieSource
+            self.manualCookieHeader = manualCookieHeader
         }
     }
 
@@ -252,6 +264,7 @@ public struct ProviderSettingsSnapshot: Sendable {
     public let opencode: OpenCodeProviderSettings?
     public let opencodego: OpenCodeProviderSettings?
     public let alibaba: AlibabaCodingPlanProviderSettings?
+    public let xiaomi: XiaomiProviderSettings?
     public let factory: FactoryProviderSettings?
     public let minimax: MiniMaxProviderSettings?
     public let zai: ZaiProviderSettings?
@@ -278,6 +291,7 @@ public struct ProviderSettingsSnapshot: Sendable {
         opencode: OpenCodeProviderSettings?,
         opencodego: OpenCodeProviderSettings?,
         alibaba: AlibabaCodingPlanProviderSettings?,
+        xiaomi: XiaomiProviderSettings? = nil,
         factory: FactoryProviderSettings?,
         minimax: MiniMaxProviderSettings?,
         zai: ZaiProviderSettings?,
@@ -299,6 +313,7 @@ public struct ProviderSettingsSnapshot: Sendable {
         self.opencode = opencode
         self.opencodego = opencodego
         self.alibaba = alibaba
+        self.xiaomi = xiaomi
         self.factory = factory
         self.minimax = minimax
         self.zai = zai
@@ -321,6 +336,7 @@ public enum ProviderSettingsSnapshotContribution: Sendable {
     case opencode(ProviderSettingsSnapshot.OpenCodeProviderSettings)
     case opencodego(ProviderSettingsSnapshot.OpenCodeProviderSettings)
     case alibaba(ProviderSettingsSnapshot.AlibabaCodingPlanProviderSettings)
+    case xiaomi(ProviderSettingsSnapshot.XiaomiProviderSettings)
     case factory(ProviderSettingsSnapshot.FactoryProviderSettings)
     case minimax(ProviderSettingsSnapshot.MiniMaxProviderSettings)
     case zai(ProviderSettingsSnapshot.ZaiProviderSettings)
@@ -344,6 +360,7 @@ public struct ProviderSettingsSnapshotBuilder: Sendable {
     public var opencode: ProviderSettingsSnapshot.OpenCodeProviderSettings?
     public var opencodego: ProviderSettingsSnapshot.OpenCodeProviderSettings?
     public var alibaba: ProviderSettingsSnapshot.AlibabaCodingPlanProviderSettings?
+    public var xiaomi: ProviderSettingsSnapshot.XiaomiProviderSettings?
     public var factory: ProviderSettingsSnapshot.FactoryProviderSettings?
     public var minimax: ProviderSettingsSnapshot.MiniMaxProviderSettings?
     public var zai: ProviderSettingsSnapshot.ZaiProviderSettings?
@@ -370,6 +387,7 @@ public struct ProviderSettingsSnapshotBuilder: Sendable {
         case let .opencode(value): self.opencode = value
         case let .opencodego(value): self.opencodego = value
         case let .alibaba(value): self.alibaba = value
+        case let .xiaomi(value): self.xiaomi = value
         case let .factory(value): self.factory = value
         case let .minimax(value): self.minimax = value
         case let .zai(value): self.zai = value
@@ -395,6 +413,7 @@ public struct ProviderSettingsSnapshotBuilder: Sendable {
             opencode: self.opencode,
             opencodego: self.opencodego,
             alibaba: self.alibaba,
+            xiaomi: self.xiaomi,
             factory: self.factory,
             minimax: self.minimax,
             zai: self.zai,

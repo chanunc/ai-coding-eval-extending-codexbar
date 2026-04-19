@@ -29,6 +29,26 @@ extension SettingsStore {
         return source
     }
 
+    var xiaomiCookieSource: ProviderCookieSource {
+        get { self.resolvedCookieSource(provider: .xiaomi, fallback: .auto) }
+        set {
+            self.updateProviderConfig(provider: .xiaomi) { entry in
+                entry.cookieSource = newValue
+            }
+            self.logProviderModeChange(provider: .xiaomi, field: "cookieSource", value: newValue.rawValue)
+        }
+    }
+
+    var xiaomiCookieHeader: String {
+        get { self.configSnapshot.providerConfig(for: .xiaomi)?.sanitizedCookieHeader ?? "" }
+        set {
+            self.updateProviderConfig(provider: .xiaomi) { entry in
+                entry.cookieHeader = self.normalizedConfigValue(newValue)
+            }
+            self.logSecretUpdate(provider: .xiaomi, field: "cookieHeader", value: newValue)
+        }
+    }
+
     func logProviderModeChange(provider: UsageProvider, field: String, value: String) {
         CodexBarLog.logger(LogCategories.settings).info(
             "Provider mode updated",

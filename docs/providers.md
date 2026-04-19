@@ -1,5 +1,5 @@
 ---
-summary: "Provider data sources and parsing overview (Codex, Claude, Gemini, Antigravity, Cursor, OpenCode, Alibaba Coding Plan, Droid/Factory, z.ai, Copilot, Kimi, Kilo, Kimi K2, Kiro, Warp, Vertex AI, Augment, Amp, Ollama, JetBrains AI, OpenRouter, Abacus AI)."
+summary: "Provider data sources and parsing overview (Codex, Claude, Gemini, Antigravity, Cursor, OpenCode, Alibaba Coding Plan, Xiaomi MiMo, Droid/Factory, z.ai, Copilot, Kimi, Kilo, Kimi K2, Kiro, Warp, Vertex AI, Augment, Amp, Ollama, JetBrains AI, OpenRouter, Abacus AI)."
 read_when:
   - Adding or modifying provider fetch/parsing
   - Adjusting provider labels, toggles, or metadata
@@ -25,6 +25,7 @@ until the session is invalid, to avoid repeated Keychain prompts.
 | Cursor | Web API via cookies → stored WebKit session (`web`). |
 | OpenCode | Web dashboard via cookies (`web`). |
 | Alibaba Coding Plan | Console RPC via web cookies (auto/manual) with API key fallback (`web`, `api`). |
+| Xiaomi MiMo | Plan-manage dashboard scrape via browser cookies or manual Cookie header (`web`). |
 | Droid/Factory | Web cookies → stored tokens → local storage → WorkOS cookies (`web`). |
 | z.ai | API token (Keychain/env) → quota API (`api`). |
 | MiniMax | Manual cookie header (Keychain/env) → browser cookies (+ local storage access token) → coding plan page (HTML) with remains API fallback (`web`). |
@@ -125,6 +126,13 @@ until the session is invalid, to avoid repeated Keychain prompts.
 - Overrides: `ALIBABA_CODING_PLAN_HOST` or `ALIBABA_CODING_PLAN_QUOTA_URL`.
 - Status: `https://status.aliyun.com` (link only, no auto-polling).
 - Details: `docs/alibaba-coding-plan.md`.
+
+## Xiaomi MiMo
+- Plan-manage dashboard scrape at `https://platform.xiaomimimo.com/#/console/plan-manage` via browser cookies or a manual Cookie header.
+- Cookie sources: browser import (`auto`) or manual header (`cookieSource: manual`).
+- Overrides: `XIAOMI_MIMO_COOKIE` / `XIAOMI_MIMO_COOKIE_HEADER` / `XIAOMI_MIMO_DASHBOARD_URL`.
+- Status: none yet.
+- Details: `docs/xiaomi-mimo.md`.
 
 ## Droid (Factory)
 - Web API via Factory cookies, bearer tokens, and WorkOS refresh tokens.
